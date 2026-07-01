@@ -1,0 +1,2802 @@
+# -*- coding: mbcs -*-
+from part import *
+from material import *
+from section import *
+from assembly import *
+from step import *
+from interaction import *
+from load import *
+from mesh import *
+from optimization import *
+from job import *
+from sketch import *
+from visualization import *
+from connectorBehavior import *
+mdb.Model(name='Airfoil Project')
+mdb.models['Airfoil Project'].ConstrainedSketch(name='Base Sketch', sheetSize=
+    2)
+del mdb.models['Model-1']
+mdb.models['Airfoil Project'].ConstrainedSketch(name='__edit__', objectToCopy=
+    mdb.models['Airfoil Project'].sketches['Base Sketch'])
+del mdb.models['Airfoil Project'].sketches['__edit__']
+mdb.models['Airfoil Project'].ConstrainedSketch(name='__edit__', objectToCopy=
+    mdb.models['Airfoil Project'].sketches['Base Sketch'])
+del mdb.models['Airfoil Project'].sketches['__edit__']
+mdb.models['Airfoil Project'].ConstrainedSketch(name='__edit__', objectToCopy=
+    mdb.models['Airfoil Project'].sketches['Base Sketch'])
+mdb.models['Airfoil Project'].keywordBlock.synchVersions(storeNodesAndElements=
+    False)
+mdb.models['Airfoil Project'].keywordBlock.setValues(edited=0)
+del mdb.models['Airfoil Project'].sketches['__edit__']
+mdb.models['Airfoil Project'].ConstrainedSketch(name='__edit__', objectToCopy=
+    mdb.models['Airfoil Project'].sketches['Base Sketch'])
+mdb.models['Airfoil Project'].sketches['Base Sketch'].Spline(points=((1, 0), (
+    0.99739, 0.0021), (0.98929, 0.00396), (0.97587, 0.007), (0.95729, 0.01112), 
+    (0.93372, 0.0162), (0.90542, 0.02207), (0.87267, 0.02857), (0.83582, 
+    0.03552), (0.79527, 0.04274), (0.75143, 0.05004), (0.7048, 0.05723), (
+    0.65586, 0.06412), (0.60515, 0.07053), (0.55324, 0.07629), (0.50069, 
+    0.0812), (0.44808, 0.08512), (0.39598, 0.08787), (0.34454, 0.08913), (
+    0.29482, 0.08866), (0.2474, 0.08645), (0.20285, 0.08255), (0.16169, 
+    0.07707), (0.1244, 0.07014), (0.09141, 0.06198), (0.0631, 0.05281), (
+    0.03977, 0.04289), (0.02165, 0.03245), (0.00892, 0.02171), (0.00169, 
+    0.01085), (0, 0), (0.00379, -0.01031), (0.01293, -0.01956), (0.0273, 
+    -0.0277), (0.04669, -0.03471), (0.07087, -0.04054), (0.09957, -0.04516), (
+    0.13246, -0.04858), (0.16918, -0.05082), (0.20937, -0.05195), (0.2526, 
+    -0.05208), (0.29844, -0.05133), (0.34644, -0.04987), (0.39611, -0.04787), (
+    0.44739, -0.04537), (0.49931, -0.04232), (0.55129, -0.03886), (0.60276, 
+    -0.03516), (0.65316, -0.03132), (0.70194, -0.02745), (0.74857, -0.02365), (
+    0.79252, -0.01998), (0.83331, -0.0165), (0.87048, -0.01328), (0.9036, 
+    -0.01035), (0.9323, -0.00776), (0.95626, -0.00557), (0.97518, -0.00381), (
+    0.98886, -0.00252), (0.99713, -0.00173), (1, 0)))
+del mdb.models['Airfoil Project'].sketches['__edit__']
+mdb.models['Airfoil Project'].ConstrainedSketch(name='__profile__', sheetSize=
+    10.0)
+mdb.models['Airfoil Project'].sketches['__profile__'].rectangle(point1=(-5.0, 
+    5.0), point2=(5.05, -5.0))
+mdb.models['Airfoil Project'].Part(dimensionality=THREE_D, name='base_plane', 
+    type=DEFORMABLE_BODY)
+mdb.models['Airfoil Project'].parts['base_plane'].BaseShell(sketch=
+    mdb.models['Airfoil Project'].sketches['__profile__'])
+del mdb.models['Airfoil Project'].sketches['__profile__']
+mdb.models['Airfoil Project'].parts['base_plane'].DatumPlaneByOffset(flip=SIDE1
+    , offset=0.25, plane=
+    mdb.models['Airfoil Project'].parts['base_plane'].faces[0])
+mdb.models['Airfoil Project'].parts['base_plane'].DatumPlaneByOffset(flip=SIDE1
+    , offset=3.9375, plane=
+    mdb.models['Airfoil Project'].parts['base_plane'].faces[0])
+mdb.models['Airfoil Project'].parts['base_plane'].DatumPlaneByOffset(flip=SIDE1
+    , offset=7.625, plane=
+    mdb.models['Airfoil Project'].parts['base_plane'].faces[0])
+mdb.models['Airfoil Project'].parts['base_plane'].DatumPlaneByOffset(flip=SIDE1
+    , offset=11.3125, plane=
+    mdb.models['Airfoil Project'].parts['base_plane'].faces[0])
+mdb.models['Airfoil Project'].parts['base_plane'].DatumPlaneByOffset(flip=SIDE1
+    , offset=15.0, plane=
+    mdb.models['Airfoil Project'].parts['base_plane'].faces[0])
+mdb.models['Airfoil Project'].ConstrainedSketch(gridSpacing=1.08, name=
+    '__profile__', sheetSize=43.27, transform=
+    mdb.models['Airfoil Project'].parts['base_plane'].MakeSketchTransform(
+    sketchPlane=mdb.models['Airfoil Project'].parts['base_plane'].datums[6], 
+    sketchPlaneSide=SIDE1, 
+    sketchUpEdge=mdb.models['Airfoil Project'].parts['base_plane'].edges[3], 
+    sketchOrientation=RIGHT, origin=(0.0, 0.0, 15.0)))
+mdb.models['Airfoil Project'].parts['base_plane'].projectReferencesOntoSketch(
+    filter=COPLANAR_EDGES, sketch=
+    mdb.models['Airfoil Project'].sketches['__profile__'])
+mdb.models['Airfoil Project'].sketches['__profile__'].sketchOptions.setValues(
+    gridOrigin=(0.499952775691781, 0.0185180343687534))
+mdb.models['Airfoil Project'].sketches['__profile__'].retrieveSketch(sketch=
+    mdb.models['Airfoil Project'].sketches['Base Sketch'])
+mdb.models['Airfoil Project'].sketches['__profile__'].scale(objectList=(
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[4], ), 
+    scaleCenter=(0.0, 0.0), scaleValue=1.85)
+mdb.models['Airfoil Project'].sketches['__profile__'].move(objectList=(
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[4], ), 
+    vector=(0.499952775691781, 0.0185180343687534))
+mdb.models['Airfoil Project'].sketches['__profile__'].ConstructionLine(point1=(
+    0.499952775691781, 0.558518034368753), point2=(0.499952775691781, 
+    -0.463893860578537))
+mdb.models['Airfoil Project'].sketches['__profile__'].VerticalConstraint(
+    addUndoState=False, entity=
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[5])
+mdb.models['Airfoil Project'].sketches['__profile__'].linearPattern(angle1=0.0, 
+    angle2=90.0, geomList=(
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[5], ), 
+    number1=10, number2=1, spacing1=0.185, spacing2=4.327, vertexList=())
+mdb.models['Airfoil Project'].sketches['__profile__'].Line(point1=(
+    0.869952775691782, 0.17064953120131), point2=(0.869952775691781, 
+    -0.0772868521927002))
+mdb.models['Airfoil Project'].sketches['__profile__'].VerticalConstraint(
+    addUndoState=False, entity=
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[15])
+mdb.models['Airfoil Project'].sketches['__profile__'].CoincidentConstraint(
+    addUndoState=False, entity1=
+    mdb.models['Airfoil Project'].sketches['__profile__'].vertices[60], 
+    entity2=mdb.models['Airfoil Project'].sketches['__profile__'].geometry[4])
+mdb.models['Airfoil Project'].sketches['__profile__'].CoincidentConstraint(
+    addUndoState=False, entity1=
+    mdb.models['Airfoil Project'].sketches['__profile__'].vertices[61], 
+    entity2=mdb.models['Airfoil Project'].sketches['__profile__'].geometry[4])
+mdb.models['Airfoil Project'].sketches['__profile__'].Line(point1=(
+    1.23995277569178, 0.180773550386546), point2=(1.23995277569178, 
+    -0.0697202414478138))
+mdb.models['Airfoil Project'].sketches['__profile__'].VerticalConstraint(
+    addUndoState=False, entity=
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[16])
+mdb.models['Airfoil Project'].sketches['__profile__'].CoincidentConstraint(
+    addUndoState=False, entity1=
+    mdb.models['Airfoil Project'].sketches['__profile__'].vertices[62], 
+    entity2=mdb.models['Airfoil Project'].sketches['__profile__'].geometry[4])
+mdb.models['Airfoil Project'].sketches['__profile__'].CoincidentConstraint(
+    addUndoState=False, entity1=
+    mdb.models['Airfoil Project'].sketches['__profile__'].vertices[63], 
+    entity2=mdb.models['Airfoil Project'].sketches['__profile__'].geometry[4])
+mdb.models['Airfoil Project'].sketches['__profile__'].Line(point1=(
+    1.60995277569178, 0.150125017102643), point2=(1.60995277569253, 
+    -0.0469062122881435))
+mdb.models['Airfoil Project'].sketches['__profile__'].VerticalConstraint(
+    addUndoState=False, entity=
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[17])
+mdb.models['Airfoil Project'].sketches['__profile__'].CoincidentConstraint(
+    addUndoState=False, entity1=
+    mdb.models['Airfoil Project'].sketches['__profile__'].vertices[64], 
+    entity2=mdb.models['Airfoil Project'].sketches['__profile__'].geometry[4])
+mdb.models['Airfoil Project'].sketches['__profile__'].CoincidentConstraint(
+    addUndoState=False, entity1=
+    mdb.models['Airfoil Project'].sketches['__profile__'].vertices[65], 
+    entity2=mdb.models['Airfoil Project'].sketches['__profile__'].geometry[4])
+mdb.models['Airfoil Project'].parts['base_plane'].Wire(sketch=
+    mdb.models['Airfoil Project'].sketches['__profile__'], sketchOrientation=
+    RIGHT, sketchPlane=
+    mdb.models['Airfoil Project'].parts['base_plane'].datums[6], 
+    sketchPlaneSide=SIDE1, sketchUpEdge=
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[3])
+del mdb.models['Airfoil Project'].sketches['__profile__']
+mdb.models['Airfoil Project'].ConstrainedSketch(name='__edit__', objectToCopy=
+    mdb.models['Airfoil Project'].parts['base_plane'].features['Wire-1'].sketch)
+mdb.models['Airfoil Project'].parts['base_plane'].projectReferencesOntoSketch(
+    filter=COPLANAR_EDGES, sketch=
+    mdb.models['Airfoil Project'].sketches['__edit__'], upToFeature=
+    mdb.models['Airfoil Project'].parts['base_plane'].features['Wire-1'])
+mdb.models['Airfoil Project'].sketches['__edit__'].breakCurve(curve1=
+    mdb.models['Airfoil Project'].sketches['__edit__'].geometry[4], curve2=
+    mdb.models['Airfoil Project'].sketches['__edit__'].geometry[5], point1=(
+    0.592906415462494, 0.102992549538612), point2=(0.495553612709045, 
+    0.128297463059425))
+mdb.models['Airfoil Project'].sketches['__edit__'].breakCurve(curve1=
+    mdb.models['Airfoil Project'].sketches['__edit__'].geometry[18], curve2=
+    mdb.models['Airfoil Project'].sketches['__edit__'].geometry[6], point1=(
+    0.630765855312347, 0.131912425160408), point2=(0.675836563110352, 
+    0.177099660038948))
+mdb.models['Airfoil Project'].sketches['__edit__'].breakCurve(curve1=
+    mdb.models['Airfoil Project'].sketches['__edit__'].geometry[20], curve2=
+    mdb.models['Airfoil Project'].sketches['__edit__'].geometry[7], point1=(
+    0.776795089244843, 0.164447203278542), point2=(0.863330960273743, 
+    0.225901857018471))
+mdb.models['Airfoil Project'].sketches['__edit__'].breakCurve(curve1=
+    mdb.models['Airfoil Project'].sketches['__edit__'].geometry[22], curve2=
+    mdb.models['Airfoil Project'].sketches['__edit__'].geometry[8], point1=(
+    0.996740341186523, 0.1825220733881), point2=(1.05623364448547, 
+    0.25482165813446))
+mdb.models['Airfoil Project'].sketches['__edit__'].breakCurve(curve1=
+    mdb.models['Airfoil Project'].sketches['__edit__'].geometry[24], curve2=
+    mdb.models['Airfoil Project'].sketches['__edit__'].geometry[9], point1=(
+    1.14096665382385, 0.193367019295692), point2=(1.23831951618195, 
+    0.242169216275215))
+mdb.models['Airfoil Project'].sketches['__edit__'].breakCurve(curve1=
+    mdb.models['Airfoil Project'].sketches['__edit__'].geometry[26], curve2=
+    mdb.models['Airfoil Project'].sketches['__edit__'].geometry[10], point1=(
+    1.33567237854004, 0.173484697937965), point2=(1.42761671543121, 
+    0.238554254174232))
+mdb.models['Airfoil Project'].sketches['__edit__'].breakCurve(curve1=
+    mdb.models['Airfoil Project'].sketches['__edit__'].geometry[28], curve2=
+    mdb.models['Airfoil Project'].sketches['__edit__'].geometry[11], point1=(
+    1.51054680347443, 0.166254714131355), point2=(1.60609686374664, 
+    0.213249400258064))
+mdb.models['Airfoil Project'].sketches['__edit__'].breakCurve(curve1=
+    mdb.models['Airfoil Project'].sketches['__edit__'].geometry[30], curve2=
+    mdb.models['Airfoil Project'].sketches['__edit__'].geometry[12], point1=(
+    1.66919600963593, 0.146372333168983), point2=(1.78457701206207, 
+    0.1825220733881))
+mdb.models['Airfoil Project'].sketches['__edit__'].breakCurve(curve1=
+    mdb.models['Airfoil Project'].sketches['__edit__'].geometry[32], curve2=
+    mdb.models['Airfoil Project'].sketches['__edit__'].geometry[13], point1=(
+    1.88192987442017, 0.117452517151833), point2=(1.97747993469238, 
+    0.151794746518135))
+mdb.models['Airfoil Project'].sketches['__edit__'].breakCurve(curve1=
+    mdb.models['Airfoil Project'].sketches['__edit__'].geometry[34], curve2=
+    mdb.models['Airfoil Project'].sketches['__edit__'].geometry[14], point1=(
+    2.08204412460327, 0.0921476632356644), point2=(2.15956568717957, 
+    0.131912425160408))
+mdb.models['Airfoil Project'].sketches['__edit__'].breakCurve(curve1=
+    mdb.models['Airfoil Project'].sketches['__edit__'].geometry[19], curve2=
+    mdb.models['Airfoil Project'].sketches['__edit__'].geometry[6], point1=(
+    0.574878096580505, -0.0397990196943283), point2=(0.690259218215942, 
+    -0.0144941955804825))
+mdb.models['Airfoil Project'].sketches['__edit__'].breakCurve(curve1=
+    mdb.models['Airfoil Project'].sketches['__edit__'].geometry[39], curve2=
+    mdb.models['Airfoil Project'].sketches['__edit__'].geometry[7], point1=(
+    0.771386623382568, -0.0651038736104965), point2=(0.872345089912415, 
+    -0.0271465927362442))
+mdb.models['Airfoil Project'].sketches['__edit__'].breakCurve(curve1=
+    mdb.models['Airfoil Project'].sketches['__edit__'].geometry[41], curve2=
+    mdb.models['Airfoil Project'].sketches['__edit__'].geometry[8], point1=(
+    0.975106358528137, -0.0741413086652756), point2=(1.05623364448547, 
+    -0.0181091576814651))
+mdb.models['Airfoil Project'].sketches['__edit__'].breakCurve(curve1=
+    mdb.models['Airfoil Project'].sketches['__edit__'].geometry[43], curve2=
+    mdb.models['Airfoil Project'].sketches['__edit__'].geometry[9], point1=(
+    1.16260075569153, -0.0687188357114792), point2=(1.23291110992432, 
+    -0.0271465927362442))
+mdb.models['Airfoil Project'].sketches['__edit__'].breakCurve(curve1=
+    mdb.models['Airfoil Project'].sketches['__edit__'].geometry[45], curve2=
+    mdb.models['Airfoil Project'].sketches['__edit__'].geometry[10], point1=(
+    1.3104327917099, -0.0614888817071915), point2=(1.42401099205017, 
+    -0.00184173882007599))
+mdb.models['Airfoil Project'].sketches['__edit__'].breakCurve(curve1=
+    mdb.models['Airfoil Project'].sketches['__edit__'].geometry[47], curve2=
+    mdb.models['Airfoil Project'].sketches['__edit__'].geometry[11], point1=(
+    1.52316677570343, -0.043413981795311), point2=(1.61691379547119, 
+    0.0162331610918045))
+mdb.models['Airfoil Project'].sketches['__edit__'].breakCurve(curve1=
+    mdb.models['Airfoil Project'].sketches['__edit__'].geometry[49], curve2=
+    mdb.models['Airfoil Project'].sketches['__edit__'].geometry[12], point1=(
+    1.74671757221222, -0.0361840277910233), point2=(1.79719686508179, 
+    0.0180406123399735))
+mdb.models['Airfoil Project'].sketches['__edit__'].breakCurve(curve1=
+    mdb.models['Airfoil Project'].sketches['__edit__'].geometry[51], curve2=
+    mdb.models['Airfoil Project'].sketches['__edit__'].geometry[13], point1=(
+    1.88192987442017, -0.0199166387319565), point2=(1.98469114303589, 
+    0.0306930691003799))
+mdb.models['Airfoil Project'].sketches['__edit__'].breakCurve(curve1=
+    mdb.models['Airfoil Project'].sketches['__edit__'].geometry[53], curve2=
+    mdb.models['Airfoil Project'].sketches['__edit__'].geometry[14], point1=(
+    2.08564972877502, -0.00726421177387238), point2=(2.15956568717957, 
+    -0.0669113546609879))
+mdb.models['Airfoil Project'].ConstrainedSketch(name='tip_sketch', 
+    objectToCopy=mdb.models['Airfoil Project'].sketches['__edit__'])
+mdb.models['Airfoil Project'].parts['base_plane'].features['Wire-1'].setValues(
+    sketch=mdb.models['Airfoil Project'].sketches['__edit__'])
+del mdb.models['Airfoil Project'].sketches['__edit__']
+mdb.models['Airfoil Project'].parts['base_plane'].regenerate()
+mdb.models['Airfoil Project'].ConstrainedSketch(gridSpacing=1.08, name=
+    '__profile__', sheetSize=43.27, transform=
+    mdb.models['Airfoil Project'].parts['base_plane'].MakeSketchTransform(
+    sketchPlane=mdb.models['Airfoil Project'].parts['base_plane'].datums[5], 
+    sketchPlaneSide=SIDE1, 
+    sketchUpEdge=mdb.models['Airfoil Project'].parts['base_plane'].edges[26], 
+    sketchOrientation=RIGHT, origin=(0.0, 0.0, 11.3125)))
+mdb.models['Airfoil Project'].parts['base_plane'].projectReferencesOntoSketch(
+    filter=COPLANAR_EDGES, sketch=
+    mdb.models['Airfoil Project'].sketches['__profile__'])
+mdb.models['Airfoil Project'].sketches['__profile__'].sketchOptions.setValues(
+    gridOrigin=(1.42486311495304, 0.0527762174606323))
+mdb.models['Airfoil Project'].sketches['__profile__'].retrieveSketch(sketch=
+    mdb.models['Airfoil Project'].sketches['tip_sketch'])
+mdb.models['Airfoil Project'].sketches['__profile__'].scale(objectList=(
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[4], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[5], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[6], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[7], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[8], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[9], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[10], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[11], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[12], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[13], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[14], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[15], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[16], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[17], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[18], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[19], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[20], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[21], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[22], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[23], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[24], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[25], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[26], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[27], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[28], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[29], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[30], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[31], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[32], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[33], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[34], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[35], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[36]), 
+    scaleCenter=(0.499952775691781, 0.0259601216393124), scaleValue=1.7527)
+mdb.models['Airfoil Project'].sketches['__profile__'].move(objectList=(
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[4], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[5], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[6], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[7], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[8], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[9], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[10], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[11], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[12], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[13], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[14], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[15], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[16], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[17], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[18], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[19], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[20], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[21], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[22], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[23], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[24], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[25], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[26], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[27], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[28], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[29], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[30], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[31], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[32], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[33], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[34], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[35], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[36]), 
+    vector=(-3.1475, 0.0))
+mdb.models['Airfoil Project'].parts['base_plane'].Wire(sketch=
+    mdb.models['Airfoil Project'].sketches['__profile__'], sketchOrientation=
+    RIGHT, sketchPlane=
+    mdb.models['Airfoil Project'].parts['base_plane'].datums[5], 
+    sketchPlaneSide=SIDE1, sketchUpEdge=
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[26])
+del mdb.models['Airfoil Project'].sketches['__profile__']
+mdb.models['Airfoil Project'].ConstrainedSketch(gridSpacing=1.08, name=
+    '__profile__', sheetSize=43.27, transform=
+    mdb.models['Airfoil Project'].parts['base_plane'].MakeSketchTransform(
+    sketchPlane=mdb.models['Airfoil Project'].parts['base_plane'].datums[4], 
+    sketchPlaneSide=SIDE1, 
+    sketchUpEdge=mdb.models['Airfoil Project'].parts['base_plane'].edges[49], 
+    sketchOrientation=RIGHT, origin=(0.0, 0.0, 7.625)))
+mdb.models['Airfoil Project'].parts['base_plane'].projectReferencesOntoSketch(
+    filter=COPLANAR_EDGES, sketch=
+    mdb.models['Airfoil Project'].sketches['__profile__'])
+mdb.models['Airfoil Project'].sketches['__profile__'].sketchOptions.setValues(
+    gridOrigin=(1.42486311495304, 0.0527762174606323))
+mdb.models['Airfoil Project'].sketches['__profile__'].retrieveSketch(sketch=
+    mdb.models['Airfoil Project'].sketches['tip_sketch'])
+mdb.models['Airfoil Project'].sketches['__profile__'].scale(objectList=(
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[4], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[5], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[6], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[7], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[8], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[9], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[10], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[11], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[12], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[13], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[14], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[15], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[16], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[17], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[18], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[19], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[20], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[21], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[22], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[23], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[24], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[25], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[26], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[27], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[28], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[29], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[30], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[31], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[32], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[33], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[34], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[35], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[36]), 
+    scaleCenter=(0.499952775691781, 0.0259601216393124), scaleValue=2.5054)
+mdb.models['Airfoil Project'].sketches['__profile__'].move(objectList=(
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[4], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[5], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[6], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[7], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[8], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[9], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[10], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[11], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[12], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[13], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[14], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[15], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[16], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[17], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[18], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[19], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[20], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[21], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[22], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[23], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[24], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[25], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[26], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[27], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[28], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[29], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[30], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[31], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[32], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[33], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[34], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[35], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[36]), 
+    vector=(-6.295, 0.0))
+mdb.models['Airfoil Project'].parts['base_plane'].Wire(sketch=
+    mdb.models['Airfoil Project'].sketches['__profile__'], sketchOrientation=
+    RIGHT, sketchPlane=
+    mdb.models['Airfoil Project'].parts['base_plane'].datums[4], 
+    sketchPlaneSide=SIDE1, sketchUpEdge=
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[49])
+del mdb.models['Airfoil Project'].sketches['__profile__']
+mdb.models['Airfoil Project'].ConstrainedSketch(gridSpacing=1.1, name=
+    '__profile__', sheetSize=44.19, transform=
+    mdb.models['Airfoil Project'].parts['base_plane'].MakeSketchTransform(
+    sketchPlane=mdb.models['Airfoil Project'].parts['base_plane'].datums[3], 
+    sketchPlaneSide=SIDE1, 
+    sketchUpEdge=mdb.models['Airfoil Project'].parts['base_plane'].edges[72], 
+    sketchOrientation=RIGHT, origin=(0.0, 0.0, 3.9375)))
+mdb.models['Airfoil Project'].parts['base_plane'].projectReferencesOntoSketch(
+    filter=COPLANAR_EDGES, sketch=
+    mdb.models['Airfoil Project'].sketches['__profile__'])
+mdb.models['Airfoil Project'].sketches['__profile__'].sketchOptions.setValues(
+    gridOrigin=(1.42486311495304, 0.0527762174606323))
+mdb.models['Airfoil Project'].sketches['__profile__'].retrieveSketch(sketch=
+    mdb.models['Airfoil Project'].sketches['tip_sketch'])
+mdb.models['Airfoil Project'].sketches['__profile__'].scale(objectList=(
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[4], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[5], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[6], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[7], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[8], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[9], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[10], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[11], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[12], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[13], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[14], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[15], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[16], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[17], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[18], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[19], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[20], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[21], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[22], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[23], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[24], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[25], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[26], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[27], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[28], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[29], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[30], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[31], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[32], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[33], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[34], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[35], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[36]), 
+    scaleCenter=(0.499952775691781, 0.0259601216393124), scaleValue=3.2581)
+mdb.models['Airfoil Project'].sketches['__profile__'].move(objectList=(
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[4], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[5], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[6], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[7], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[8], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[9], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[10], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[11], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[12], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[13], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[14], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[15], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[16], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[17], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[18], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[19], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[20], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[21], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[22], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[23], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[24], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[25], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[26], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[27], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[28], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[29], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[30], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[31], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[32], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[33], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[34], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[35], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[36]), 
+    vector=(0.924910339261259, 0.0268160958213199))
+mdb.models['Airfoil Project'].sketches['__profile__'].undo()
+mdb.models['Airfoil Project'].sketches['__profile__'].undo()
+mdb.models['Airfoil Project'].sketches['__profile__'].undo()
+mdb.models['Airfoil Project'].sketches['__profile__'].sketchOptions.setValues(
+    gridOrigin=(1.42486311495304, 0.0527762174606323))
+mdb.models['Airfoil Project'].sketches['__profile__'].retrieveSketch(sketch=
+    mdb.models['Airfoil Project'].sketches['tip_sketch'])
+mdb.models['Airfoil Project'].sketches['__profile__'].scale(objectList=(
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[4], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[5], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[6], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[7], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[8], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[9], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[10], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[11], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[12], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[13], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[14], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[15], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[16], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[17], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[18], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[19], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[20], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[21], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[22], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[23], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[24], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[25], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[26], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[27], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[28], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[29], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[30], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[31], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[32], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[33], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[34], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[35], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[36]), 
+    scaleCenter=(0.499952775691781, 0.0259601216393124), scaleValue=3.2581)
+mdb.models['Airfoil Project'].sketches['__profile__'].move(objectList=(
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[4], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[5], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[6], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[7], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[8], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[9], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[10], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[11], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[12], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[13], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[14], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[15], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[16], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[17], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[18], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[19], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[20], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[21], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[22], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[23], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[24], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[25], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[26], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[27], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[28], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[29], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[30], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[31], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[32], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[33], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[34], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[35], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[36]), 
+    vector=(-9.4425, 0.0))
+mdb.models['Airfoil Project'].parts['base_plane'].Wire(sketch=
+    mdb.models['Airfoil Project'].sketches['__profile__'], sketchOrientation=
+    RIGHT, sketchPlane=
+    mdb.models['Airfoil Project'].parts['base_plane'].datums[3], 
+    sketchPlaneSide=SIDE1, sketchUpEdge=
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[72])
+del mdb.models['Airfoil Project'].sketches['__profile__']
+mdb.models['Airfoil Project'].ConstrainedSketch(gridSpacing=1.2, name=
+    '__profile__', sheetSize=48.28, transform=
+    mdb.models['Airfoil Project'].parts['base_plane'].MakeSketchTransform(
+    sketchPlane=mdb.models['Airfoil Project'].parts['base_plane'].datums[2], 
+    sketchPlaneSide=SIDE1, 
+    sketchUpEdge=mdb.models['Airfoil Project'].parts['base_plane'].edges[95], 
+    sketchOrientation=RIGHT, origin=(0.0, 0.0, 0.25)))
+mdb.models['Airfoil Project'].parts['base_plane'].projectReferencesOntoSketch(
+    filter=COPLANAR_EDGES, sketch=
+    mdb.models['Airfoil Project'].sketches['__profile__'])
+mdb.models['Airfoil Project'].sketches['__profile__'].sketchOptions.setValues(
+    gridOrigin=(1.42486311495304, 0.0527762174606323))
+mdb.models['Airfoil Project'].sketches['__profile__'].retrieveSketch(sketch=
+    mdb.models['Airfoil Project'].sketches['tip_sketch'])
+mdb.models['Airfoil Project'].sketches['__profile__'].scale(objectList=(
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[4], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[5], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[6], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[7], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[8], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[9], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[10], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[11], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[12], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[13], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[14], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[15], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[16], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[17], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[18], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[19], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[20], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[21], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[22], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[23], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[24], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[25], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[26], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[27], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[28], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[29], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[30], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[31], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[32], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[33], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[34], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[35], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[36]), 
+    scaleCenter=(0.499952775691781, 0.0259601216393124), scaleValue=4.0108)
+mdb.models['Airfoil Project'].sketches['__profile__'].move(objectList=(
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[4], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[5], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[6], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[7], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[8], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[9], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[10], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[11], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[12], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[13], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[14], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[15], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[16], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[17], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[18], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[19], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[20], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[21], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[22], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[23], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[24], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[25], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[26], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[27], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[28], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[29], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[30], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[31], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[32], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[33], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[34], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[35], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[36]), 
+    vector=(-12.59, 0.0))
+mdb.models['Airfoil Project'].parts['base_plane'].Wire(sketch=
+    mdb.models['Airfoil Project'].sketches['__profile__'], sketchOrientation=
+    RIGHT, sketchPlane=
+    mdb.models['Airfoil Project'].parts['base_plane'].datums[2], 
+    sketchPlaneSide=SIDE1, sketchUpEdge=
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[95])
+del mdb.models['Airfoil Project'].sketches['__profile__']
+mdb.models['Airfoil Project'].parts['base_plane'].ShellLoft(endCondition=NONE, 
+    loftsections=((mdb.models['Airfoil Project'].parts['base_plane'].edges[46], 
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[47], 
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[49], 
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[50], 
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[51], 
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[52], 
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[53], 
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[54], 
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[55], 
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[56], 
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[57], 
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[59], 
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[60], 
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[62], 
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[63], 
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[64], 
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[65], 
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[66], 
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[67], 
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[68]), (
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[92], 
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[93], 
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[95], 
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[96], 
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[97], 
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[98], 
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[99], 
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[100], 
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[101], 
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[102], 
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[103], 
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[105], 
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[106], 
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[108], 
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[109], 
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[110], 
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[111], 
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[112], 
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[113], 
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[114])), 
+    startCondition=NONE)
+mdb.models['Airfoil Project'].parts['base_plane'].ShellLoft(endCondition=NONE, 
+    loftsections=((mdb.models['Airfoil Project'].parts['base_plane'].edges[10], 
+    ), (mdb.models['Airfoil Project'].parts['base_plane'].edges[9], )), 
+    startCondition=NONE)
+mdb.models['Airfoil Project'].parts['base_plane'].ShellLoft(endCondition=NONE, 
+    loftsections=((mdb.models['Airfoil Project'].parts['base_plane'].edges[6], 
+    ), (mdb.models['Airfoil Project'].parts['base_plane'].edges[7], )), 
+    startCondition=NONE)
+mdb.models['Airfoil Project'].parts['base_plane'].ShellLoft(endCondition=NONE, 
+    loftsections=((mdb.models['Airfoil Project'].parts['base_plane'].edges[3], 
+    ), (mdb.models['Airfoil Project'].parts['base_plane'].edges[4], )), 
+    startCondition=NONE)
+mdb.models['Airfoil Project'].ConstrainedSketch(name='__edit__', objectToCopy=
+    mdb.models['Airfoil Project'].parts['base_plane'].features['Wire-2'].sketch)
+mdb.models['Airfoil Project'].parts['base_plane'].projectReferencesOntoSketch(
+    filter=COPLANAR_EDGES, sketch=
+    mdb.models['Airfoil Project'].sketches['__edit__'], upToFeature=
+    mdb.models['Airfoil Project'].parts['base_plane'].features['Wire-2'])
+mdb.models['Airfoil Project'].ConstrainedSketch(name='sketch_2', objectToCopy=
+    mdb.models['Airfoil Project'].sketches['__edit__'])
+del mdb.models['Airfoil Project'].sketches['__edit__']
+mdb.models['Airfoil Project'].ConstrainedSketch(name='__edit__', objectToCopy=
+    mdb.models['Airfoil Project'].parts['base_plane'].features['Wire-3'].sketch)
+mdb.models['Airfoil Project'].parts['base_plane'].projectReferencesOntoSketch(
+    filter=COPLANAR_EDGES, sketch=
+    mdb.models['Airfoil Project'].sketches['__edit__'], upToFeature=
+    mdb.models['Airfoil Project'].parts['base_plane'].features['Wire-3'])
+mdb.models['Airfoil Project'].ConstrainedSketch(name='sketch_3', objectToCopy=
+    mdb.models['Airfoil Project'].sketches['__edit__'])
+del mdb.models['Airfoil Project'].sketches['__edit__']
+mdb.models['Airfoil Project'].parts['base_plane'].regenerate()
+mdb.models['Airfoil Project'].ConstrainedSketch(name='__edit__', objectToCopy=
+    mdb.models['Airfoil Project'].parts['base_plane'].features['Wire-4'].sketch)
+mdb.models['Airfoil Project'].parts['base_plane'].projectReferencesOntoSketch(
+    filter=COPLANAR_EDGES, sketch=
+    mdb.models['Airfoil Project'].sketches['__edit__'], upToFeature=
+    mdb.models['Airfoil Project'].parts['base_plane'].features['Wire-4'])
+mdb.models['Airfoil Project'].ConstrainedSketch(name='sketch_4', objectToCopy=
+    mdb.models['Airfoil Project'].sketches['__edit__'])
+del mdb.models['Airfoil Project'].sketches['__edit__']
+mdb.models['Airfoil Project'].parts['base_plane'].regenerate()
+mdb.models['Airfoil Project'].ConstrainedSketch(name='__edit__', objectToCopy=
+    mdb.models['Airfoil Project'].parts['base_plane'].features['Wire-2'].sketch)
+mdb.models['Airfoil Project'].parts['base_plane'].projectReferencesOntoSketch(
+    filter=COPLANAR_EDGES, sketch=
+    mdb.models['Airfoil Project'].sketches['__edit__'], upToFeature=
+    mdb.models['Airfoil Project'].parts['base_plane'].features['Wire-2'])
+del mdb.models['Airfoil Project'].sketches['__edit__']
+mdb.models['Airfoil Project'].ConstrainedSketch(gridSpacing=1.32, name=
+    '__profile__', sheetSize=52.97, transform=
+    mdb.models['Airfoil Project'].parts['base_plane'].MakeSketchTransform(
+    sketchPlane=mdb.models['Airfoil Project'].parts['base_plane'].datums[5], 
+    sketchPlaneSide=SIDE1, 
+    sketchUpEdge=mdb.models['Airfoil Project'].parts['base_plane'].edges[3], 
+    sketchOrientation=RIGHT, origin=(0.0, 0.0, 11.3125)))
+mdb.models['Airfoil Project'].parts['base_plane'].projectReferencesOntoSketch(
+    filter=COPLANAR_EDGES, sketch=
+    mdb.models['Airfoil Project'].sketches['__profile__'])
+mdb.models['Airfoil Project'].sketches['__profile__'].retrieveSketch(sketch=
+    mdb.models['Airfoil Project'].sketches['sketch_2'])
+mdb.models['Airfoil Project'].sketches['__profile__'].delete(objectList=(
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[45], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[46], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[47], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[48], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[49], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[50], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[51], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[52], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[54], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[55], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[56], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].constraints[143], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].constraints[144], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].constraints[145], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].constraints[146], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].constraints[147], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].constraints[148], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].constraints[149], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].constraints[150], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].constraints[154], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].constraints[160]))
+mdb.models['Airfoil Project'].parts['base_plane'].Shell(sketch=
+    mdb.models['Airfoil Project'].sketches['__profile__'], sketchOrientation=
+    RIGHT, sketchPlane=
+    mdb.models['Airfoil Project'].parts['base_plane'].datums[5], 
+    sketchPlaneSide=SIDE1, sketchUpEdge=
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[3])
+del mdb.models['Airfoil Project'].sketches['__profile__']
+mdb.models['Airfoil Project'].ConstrainedSketch(gridSpacing=1.32, name=
+    '__profile__', sheetSize=52.97, transform=
+    mdb.models['Airfoil Project'].parts['base_plane'].MakeSketchTransform(
+    sketchPlane=mdb.models['Airfoil Project'].parts['base_plane'].datums[4], 
+    sketchPlaneSide=SIDE1, 
+    sketchUpEdge=mdb.models['Airfoil Project'].parts['base_plane'].edges[3], 
+    sketchOrientation=RIGHT, origin=(0.0, 0.0, 7.625)))
+mdb.models['Airfoil Project'].parts['base_plane'].projectReferencesOntoSketch(
+    filter=COPLANAR_EDGES, sketch=
+    mdb.models['Airfoil Project'].sketches['__profile__'])
+mdb.models['Airfoil Project'].sketches['__profile__'].retrieveSketch(sketch=
+    mdb.models['Airfoil Project'].sketches['sketch_3'])
+mdb.models['Airfoil Project'].sketches['__profile__'].delete(objectList=(
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[45], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[46], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[47], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[48], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[49], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[50], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[51], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[52], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[54], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[55], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[56], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].constraints[143], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].constraints[144], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].constraints[145], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].constraints[146], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].constraints[147], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].constraints[148], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].constraints[149], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].constraints[150], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].constraints[154], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].constraints[157], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].constraints[160]))
+mdb.models['Airfoil Project'].parts['base_plane'].Shell(sketch=
+    mdb.models['Airfoil Project'].sketches['__profile__'], sketchOrientation=
+    RIGHT, sketchPlane=
+    mdb.models['Airfoil Project'].parts['base_plane'].datums[4], 
+    sketchPlaneSide=SIDE1, sketchUpEdge=
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[3])
+del mdb.models['Airfoil Project'].sketches['__profile__']
+mdb.models['Airfoil Project'].ConstrainedSketch(gridSpacing=1.32, name=
+    '__profile__', sheetSize=52.97, transform=
+    mdb.models['Airfoil Project'].parts['base_plane'].MakeSketchTransform(
+    sketchPlane=mdb.models['Airfoil Project'].parts['base_plane'].datums[3], 
+    sketchPlaneSide=SIDE1, 
+    sketchUpEdge=mdb.models['Airfoil Project'].parts['base_plane'].edges[3], 
+    sketchOrientation=RIGHT, origin=(0.0, 0.0, 3.9375)))
+mdb.models['Airfoil Project'].parts['base_plane'].projectReferencesOntoSketch(
+    filter=COPLANAR_EDGES, sketch=
+    mdb.models['Airfoil Project'].sketches['__profile__'])
+mdb.models['Airfoil Project'].sketches['__profile__'].retrieveSketch(sketch=
+    mdb.models['Airfoil Project'].sketches['sketch_4'])
+mdb.models['Airfoil Project'].sketches['__profile__'].delete(objectList=(
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[46], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[47], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[48], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[49], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[50], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[51], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[54], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[55], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[56], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].constraints[144], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].constraints[145], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].constraints[146], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].constraints[147], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].constraints[148], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].constraints[149], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].constraints[154], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].constraints[160]))
+mdb.models['Airfoil Project'].parts['base_plane'].Shell(sketch=
+    mdb.models['Airfoil Project'].sketches['__profile__'], sketchOrientation=
+    RIGHT, sketchPlane=
+    mdb.models['Airfoil Project'].parts['base_plane'].datums[3], 
+    sketchPlaneSide=SIDE1, sketchUpEdge=
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[3])
+del mdb.models['Airfoil Project'].sketches['__profile__']
+mdb.models['Airfoil Project'].parts['base_plane'].RemoveFaces(deleteCells=False
+    , faceList=
+    mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#1 ]', ), ))
+mdb.models['Airfoil Project'].ConstrainedSketch(name='__edit__', objectToCopy=
+    mdb.models['Airfoil Project'].parts['base_plane'].features['Wire-5'].sketch)
+mdb.models['Airfoil Project'].parts['base_plane'].projectReferencesOntoSketch(
+    filter=COPLANAR_EDGES, sketch=
+    mdb.models['Airfoil Project'].sketches['__edit__'], upToFeature=
+    mdb.models['Airfoil Project'].parts['base_plane'].features['Wire-5'])
+mdb.models['Airfoil Project'].ConstrainedSketch(name='sketch_5', objectToCopy=
+    mdb.models['Airfoil Project'].sketches['__edit__'])
+del mdb.models['Airfoil Project'].sketches['__edit__']
+mdb.models['Airfoil Project'].parts['base_plane'].regenerate()
+del mdb.models['Airfoil Project'].parts['base_plane'].features['Remove faces-1']
+mdb.models['Airfoil Project'].ConstrainedSketch(gridSpacing=1.32, name=
+    '__profile__', sheetSize=52.97, transform=
+    mdb.models['Airfoil Project'].parts['base_plane'].MakeSketchTransform(
+    sketchPlane=mdb.models['Airfoil Project'].parts['base_plane'].datums[2], 
+    sketchPlaneSide=SIDE1, 
+    sketchUpEdge=mdb.models['Airfoil Project'].parts['base_plane'].edges[3], 
+    sketchOrientation=RIGHT, origin=(0.0, 0.0, 0.25)))
+mdb.models['Airfoil Project'].parts['base_plane'].projectReferencesOntoSketch(
+    filter=COPLANAR_EDGES, sketch=
+    mdb.models['Airfoil Project'].sketches['__profile__'])
+mdb.models['Airfoil Project'].sketches['__profile__'].retrieveSketch(sketch=
+    mdb.models['Airfoil Project'].sketches['sketch_5'])
+mdb.models['Airfoil Project'].sketches['__profile__'].delete(objectList=(
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[2], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[3], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[4], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[29], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[30], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[31], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[32], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[33], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[34], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[37], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[38], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].geometry[39], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].constraints[93], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].constraints[94], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].constraints[95], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].constraints[96], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].constraints[97], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].constraints[98], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].constraints[103], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].constraints[106], 
+    mdb.models['Airfoil Project'].sketches['__profile__'].constraints[109]))
+mdb.models['Airfoil Project'].parts['base_plane'].Shell(sketch=
+    mdb.models['Airfoil Project'].sketches['__profile__'], sketchOrientation=
+    RIGHT, sketchPlane=
+    mdb.models['Airfoil Project'].parts['base_plane'].datums[2], 
+    sketchPlaneSide=SIDE1, sketchUpEdge=
+    mdb.models['Airfoil Project'].parts['base_plane'].edges[3])
+del mdb.models['Airfoil Project'].sketches['__profile__']
+mdb.models['Airfoil Project'].parts['base_plane'].RemoveFaces(deleteCells=False
+    , faceList=
+    mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#1 ]', ), ))
+mdb.models['Airfoil Project'].Material(name='Woven CFRP 2510')
+mdb.models['Airfoil Project'].materials['Woven CFRP 2510'].Elastic(table=((
+    55000000000.0, 55000000000.0, 0.04, 4300000000.0, 1000000000.0, 
+    1000000000.0), ), type=LAMINA)
+mdb.models['Airfoil Project'].parts['base_plane'].CompositeLayup(description=''
+    , elementType=SHELL, name='airfoil shell', offsetType=MIDDLE_SURFACE, 
+    symmetric=True, thicknessAssignment=FROM_SECTION)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].Section(
+    integrationRule=SIMPSON, poissonDefinition=DEFAULT, preIntegrate=OFF, 
+    temperature=GRADIENT, thicknessType=UNIFORM, useDensity=OFF)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].ReferenceOrientation(
+    additionalRotationType=ROTATION_NONE, angle=0.0, axis=AXIS_2, fieldName='', 
+    localCsys=None, orientationType=GLOBAL)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-1', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=30.0, plyName='Ply-2', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=90.0, plyName='Ply-3', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=-30.0, plyName='Ply-4', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-5', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].CompositeLayup(description=''
+    , elementType=SHELL, name='spars', offsetType=MIDDLE_SURFACE, symmetric=
+    False, thicknessAssignment=FROM_SECTION)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].Section(
+    integrationRule=SIMPSON, poissonDefinition=DEFAULT, preIntegrate=OFF, 
+    temperature=GRADIENT, thicknessType=UNIFORM, useDensity=OFF)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].ReferenceOrientation(
+    additionalRotationType=ROTATION_NONE, angle=0.0, axis=AXIS_3, fieldName='', 
+    localCsys=None, orientationType=GLOBAL)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-1', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#3c78ff ]', ), )), suppressed=False, thickness=0.00021, 
+    thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=45.0, plyName='Ply-2', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#3c78ff ]', ), )), suppressed=False, thickness=0.00021, 
+    thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=45.0, plyName='Ply-3', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#3c78ff ]', ), )), suppressed=False, thickness=0.00021, 
+    thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=90.0, plyName='Ply-4', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#3c78ff ]', ), )), suppressed=False, thickness=0.00021, 
+    thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].CompositeLayup(description=''
+    , elementType=SHELL, name='stifening_shell', offsetType=MIDDLE_SURFACE, 
+    symmetric=False, thicknessAssignment=FROM_SECTION)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].Section(
+    integrationRule=SIMPSON, poissonDefinition=DEFAULT, preIntegrate=OFF, 
+    temperature=GRADIENT, thicknessType=UNIFORM, useDensity=OFF)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].ReferenceOrientation(
+    additionalRotationType=ROTATION_NONE, angle=0.0, axis=AXIS_2, fieldName='', 
+    localCsys=None, orientationType=GLOBAL)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-1', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#fc38700 #fff1c700 #7ee38fff #7e0 ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=45.0, plyName='Ply-2', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#fc38700 #fff1c700 #7ee38fff #7e0 ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=45.0, plyName='Ply-3', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#fc38700 #fff1c700 #7ee38fff #7e0 ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=90.0, plyName='Ply-4', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#fc38700 #fff1c700 #7ee38fff #7e0 ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].setValues(
+    symmetric=True)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].orientation.setValues(
+    additionalRotationType=ROTATION_NONE, angle=0.0)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].setValues(
+    symmetric=True)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].orientation.setValues(
+    additionalRotationType=ROTATION_NONE, angle=0.0)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].orientation.setValues(
+    additionalRotationType=ROTATION_NONE, angle=0.0)
+mdb.models['Airfoil Project'].rootAssembly.DatumCsysByDefault(CARTESIAN)
+mdb.models['Airfoil Project'].rootAssembly.Instance(dependent=OFF, name=
+    'base_plane-1', part=mdb.models['Airfoil Project'].parts['base_plane'])
+mdb.models['Airfoil Project'].StaticStep(name='pressure_analysis', previous=
+    'Initial')
+mdb.models['Airfoil Project'].fieldOutputRequests['F-Output-1'].setValues(
+    sectionPoints=(2, 5, 8, 11, 14, 17, 20, 23, 26, 29), variables=('S', 'E', 
+    'U', 'P'))
+mdb.models['Airfoil Project'].EncastreBC(createStepName='Initial', localCsys=
+    None, name='fixed', region=Region(
+    faces=mdb.models['Airfoil Project'].rootAssembly.instances['base_plane-1'].faces.getSequenceFromMask(
+    mask=('[#f ]', ), )))
+mdb.models['Airfoil Project'].Pressure(amplitude=UNSET, createStepName=
+    'pressure_analysis', distributionType=UNIFORM, field='', magnitude=33600.0, 
+    name='lifting_force', region=Region(
+    side1Faces=mdb.models['Airfoil Project'].rootAssembly.instances['base_plane-1'].faces.getSequenceFromMask(
+    mask=('[#0 #e38e38e0 #ff8e38 #ffc ]', ), )))
+mdb.models['Airfoil Project'].rootAssembly.seedEdgeByNumber(constraint=FINER, 
+    edges=
+    mdb.models['Airfoil Project'].rootAssembly.instances['base_plane-1'].edges.getSequenceFromMask(
+    ('[#0 #1f4000 #3e800 #bef6fd00 #b4ede76f #ffdaded3 #7 ]', ), ), number=20)
+mdb.models['Airfoil Project'].rootAssembly.seedEdgeByNumber(constraint=FINER, 
+    edges=
+    mdb.models['Airfoil Project'].rootAssembly.instances['base_plane-1'].edges.getSequenceFromMask(
+    ('[#ff7ffbde #bfc03fde #f7f807ff #410000ff #4b121890 #25212c ]', ), ), 
+    number=8)
+mdb.models['Airfoil Project'].rootAssembly.seedEdgeByNumber(constraint=FINER, 
+    edges=
+    mdb.models['Airfoil Project'].rootAssembly.instances['base_plane-1'].edges.getSequenceFromMask(
+    ('[#ff7ffbde #bfc03fde #f7f807ff #410000ff #4b121890 #25212c ]', ), ), 
+    number=6)
+mdb.models['Airfoil Project'].rootAssembly.seedEdgeByNumber(constraint=FINER, 
+    edges=
+    mdb.models['Airfoil Project'].rootAssembly.instances['base_plane-1'].edges.getSequenceFromMask(
+    ('[#421 #0:2 #90200 ]', ), ), number=5)
+mdb.models['Airfoil Project'].rootAssembly.setMeshControls(elemShape=QUAD, 
+    regions=
+    mdb.models['Airfoil Project'].rootAssembly.instances['base_plane-1'].faces.getSequenceFromMask(
+    ('[#ffebd7a6 #ffffffff:2 #fff ]', ), ), technique=SWEEP)
+mdb.models['Airfoil Project'].rootAssembly.generateMesh(regions=(
+    mdb.models['Airfoil Project'].rootAssembly.instances['base_plane-1'], ))
+mdb.Job(atTime=None, contactPrint=OFF, description='', echoPrint=OFF, 
+    explicitPrecision=SINGLE, getMemoryFromAnalysis=True, historyPrint=OFF, 
+    memory=90, memoryUnits=PERCENTAGE, model='Airfoil Project', modelPrint=OFF, 
+    multiprocessingMode=DEFAULT, name='Trial', nodalOutputPrecision=SINGLE, 
+    numCpus=1, numGPUs=0, queue=None, resultsFormat=ODB, scratch='', type=
+    ANALYSIS, userSubroutine='', waitHours=0, waitMinutes=0)
+mdb.jobs['Trial'].submit(consistencyChecking=OFF)
+mdb.jobs['Trial']._Message(STARTED, {'phase': BATCHPRE_PHASE, 
+    'clientHost': 'Serawan', 'handle': 0, 'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'ELEMENT TYPE S3R HAS NO OUTPUT AT SECTION POINT 26.  SECTION POINT REMOVED', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'ELEMENT TYPE S3R HAS NO OUTPUT AT SECTION POINT 29.  SECTION POINT REMOVED', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'ELEMENT TYPE S4R HAS NO OUTPUT AT SECTION POINT 26.  SECTION POINT REMOVED', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'ELEMENT TYPE S4R HAS NO OUTPUT AT SECTION POINT 29.  SECTION POINT REMOVED', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'ELEMENT TYPE S3R HAS NO OUTPUT AT SECTION POINT 26.  SECTION POINT REMOVED', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'ELEMENT TYPE S3R HAS NO OUTPUT AT SECTION POINT 29.  SECTION POINT REMOVED', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'ELEMENT TYPE S4R HAS NO OUTPUT AT SECTION POINT 26.  SECTION POINT REMOVED', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'ELEMENT TYPE S4R HAS NO OUTPUT AT SECTION POINT 29.  SECTION POINT REMOVED', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'ELEMENT TYPE S3R HAS NO OUTPUT AT SECTION POINT 26.  SECTION POINT REMOVED', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'ELEMENT TYPE S3R HAS NO OUTPUT AT SECTION POINT 29.  SECTION POINT REMOVED', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'ELEMENT TYPE S4R HAS NO OUTPUT AT SECTION POINT 26.  SECTION POINT REMOVED', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'ELEMENT TYPE S4R HAS NO OUTPUT AT SECTION POINT 29.  SECTION POINT REMOVED', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(ODB_FILE, {'phase': BATCHPRE_PHASE, 
+    'file': 'C:\\Temp\\Trial.odb', 'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(COMPLETED, {'phase': BATCHPRE_PHASE, 
+    'message': 'Analysis phase complete', 'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(STARTED, {'phase': STANDARD_PHASE, 
+    'clientHost': 'Serawan', 'handle': 18676, 'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(STEP, {'phase': STANDARD_PHASE, 'stepId': 1, 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': STANDARD_PHASE, 
+    'message': 'The 3-direction at one or more points in one or more layers in 4560 elements as defined in *ORIENTATION are in the opposite direction to the element normals. Either the 1 or 2 and the 3-direction defined in *ORIENTATION will be reversed. The elements have been identified in element set WarnElem3DirOppElemNormalStep1Inc1.', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': STANDARD_PHASE, 
+    'message': 'The user defined normal of the material orientation of 1680 elements, as defined in *ORIENTATION, is orthogonal to SHELL or MEMBRANE normal direction. Check input data. The elements have been identified in element set WarnElemUserNormMatOrient.', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(ODB_FRAME, {'phase': STANDARD_PHASE, 'step': 0, 
+    'frame': 0, 'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(STATUS, {'totalTime': 0.0, 'attempts': 0, 
+    'timeIncrement': 1.0, 'increment': 0, 'stepTime': 0.0, 'step': 1, 
+    'jobName': 'Trial', 'severe': 0, 'iterations': 0, 'phase': STANDARD_PHASE, 
+    'equilibrium': 0})
+mdb.jobs['Trial']._Message(MEMORY_ESTIMATE, {'phase': STANDARD_PHASE, 
+    'jobName': 'Trial', 'memory': 309.0})
+mdb.jobs['Trial']._Message(ODB_FRAME, {'phase': STANDARD_PHASE, 'step': 0, 
+    'frame': 1, 'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(STATUS, {'totalTime': 1.0, 'attempts': 1, 
+    'timeIncrement': 1.0, 'increment': 1, 'stepTime': 1.0, 'step': 1, 
+    'jobName': 'Trial', 'severe': 0, 'iterations': 1, 'phase': STANDARD_PHASE, 
+    'equilibrium': 1})
+mdb.jobs['Trial']._Message(END_STEP, {'phase': STANDARD_PHASE, 'stepId': 1, 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(COMPLETED, {'phase': STANDARD_PHASE, 
+    'message': 'Analysis phase complete', 'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(JOB_COMPLETED, {'time': 'Tue Apr 21 23:32:10 2026', 
+    'jobName': 'Trial'})
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].orientation.setValues(
+    additionalRotationType=ROTATION_NONE, angle=0.0)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].deletePlies(
+    )
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-1', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=True, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=30.0, plyName='Ply-2', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=90.0, plyName='Ply-3', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=-30.0, plyName='Ply-4', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-5', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-5-Copy1', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=-30.0, plyName='Ply-4-Copy1', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=90.0, plyName='Ply-3-Copy1', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=30.0, plyName='Ply-2-Copy1', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-1-Copy1', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-1-Copy2', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=True, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=30.0, plyName='Ply-2-Copy2', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=90.0, plyName='Ply-3-Copy2', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=-30.0, plyName='Ply-4-Copy2', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-5-Copy2', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-5-Copy1-Copy1', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=-30.0, plyName='Ply-4-Copy1-Copy1', 
+    region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=90.0, plyName='Ply-3-Copy1-Copy1', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=30.0, plyName='Ply-2-Copy1-Copy1', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-1-Copy1-Copy1', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-1-Copy3', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=True, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=30.0, plyName='Ply-2-Copy3', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=90.0, plyName='Ply-3-Copy3', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=-30.0, plyName='Ply-4-Copy3', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-5-Copy3', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-5-Copy1-Copy2', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=-30.0, plyName='Ply-4-Copy1-Copy2', 
+    region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=90.0, plyName='Ply-3-Copy1-Copy2', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=30.0, plyName='Ply-2-Copy1-Copy2', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-1-Copy1-Copy2', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-1-Copy4', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=True, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=30.0, plyName='Ply-2-Copy4', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=90.0, plyName='Ply-3-Copy4', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=-30.0, plyName='Ply-4-Copy4', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-5-Copy4', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-5-Copy1-Copy3', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=-30.0, plyName='Ply-4-Copy1-Copy3', 
+    region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=90.0, plyName='Ply-3-Copy1-Copy3', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=30.0, plyName='Ply-2-Copy1-Copy3', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-1-Copy1-Copy3', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-1-Copy5', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=True, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=30.0, plyName='Ply-2-Copy5', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=90.0, plyName='Ply-3-Copy5', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=-30.0, plyName='Ply-4-Copy5', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-5-Copy5', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-5-Copy1-Copy4', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=-30.0, plyName='Ply-4-Copy1-Copy4', 
+    region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=90.0, plyName='Ply-3-Copy1-Copy4', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=30.0, plyName='Ply-2-Copy1-Copy4', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-1-Copy1-Copy4', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].orientation.setValues(
+    additionalRotationType=ROTATION_NONE, angle=0.0)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].deletePlies(
+    )
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-1', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=30.0, plyName='Ply-2', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=90.0, plyName='Ply-3', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=-30.0, plyName='Ply-4', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-5', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-5-Copy1', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=-30.0, plyName='Ply-4-Copy1', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=90.0, plyName='Ply-3-Copy1', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=30.0, plyName='Ply-2-Copy1', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-1-Copy1', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-1-Copy2', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=30.0, plyName='Ply-2-Copy2', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=90.0, plyName='Ply-3-Copy2', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=-30.0, plyName='Ply-4-Copy2', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-5-Copy2', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-5-Copy1-Copy1', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=-30.0, plyName='Ply-4-Copy1-Copy1', 
+    region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=90.0, plyName='Ply-3-Copy1-Copy1', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=30.0, plyName='Ply-2-Copy1-Copy1', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-1-Copy1-Copy1', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-1-Copy3', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=30.0, plyName='Ply-2-Copy3', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=90.0, plyName='Ply-3-Copy3', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=-30.0, plyName='Ply-4-Copy3', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-5-Copy3', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-5-Copy1-Copy2', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=-30.0, plyName='Ply-4-Copy1-Copy2', 
+    region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=90.0, plyName='Ply-3-Copy1-Copy2', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=30.0, plyName='Ply-2-Copy1-Copy2', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-1-Copy1-Copy2', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-1-Copy4', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=30.0, plyName='Ply-2-Copy4', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=90.0, plyName='Ply-3-Copy4', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=-30.0, plyName='Ply-4-Copy4', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-5-Copy4', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-5-Copy1-Copy3', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=-30.0, plyName='Ply-4-Copy1-Copy3', 
+    region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=90.0, plyName='Ply-3-Copy1-Copy3', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=30.0, plyName='Ply-2-Copy1-Copy3', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-1-Copy1-Copy3', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-1-Copy5', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=30.0, plyName='Ply-2-Copy5', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=90.0, plyName='Ply-3-Copy5', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=-30.0, plyName='Ply-4-Copy5', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-5-Copy5', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-5-Copy1-Copy4', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=-30.0, plyName='Ply-4-Copy1-Copy4', 
+    region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=90.0, plyName='Ply-3-Copy1-Copy4', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=30.0, plyName='Ply-2-Copy1-Copy4', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['airfoil shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-1-Copy1-Copy4', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#f0000000 #e38ff #811c7000 #81f ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].orientation.setValues(
+    additionalRotationType=ROTATION_NONE, angle=0.0)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].deletePlies(
+    )
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-1', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#3c78ff ]', ), )), suppressed=False, thickness=0.00021, 
+    thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=45.0, plyName='Ply-2', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#3c78ff ]', ), )), suppressed=False, thickness=0.00021, 
+    thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=45.0, plyName='Ply-3', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#3c78ff ]', ), )), suppressed=False, thickness=0.00021, 
+    thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=90.0, plyName='Ply-4', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#3c78ff ]', ), )), suppressed=False, thickness=0.00021, 
+    thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=90.0, plyName='Ply-4-Copy1', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#3c78ff ]', ), )), suppressed=False, thickness=0.00021, 
+    thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=45.0, plyName='Ply-3-Copy1', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#3c78ff ]', ), )), suppressed=False, thickness=0.00021, 
+    thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=45.0, plyName='Ply-2-Copy1', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#3c78ff ]', ), )), suppressed=False, thickness=0.00021, 
+    thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-1-Copy1', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#3c78ff ]', ), )), suppressed=False, thickness=0.00021, 
+    thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-1-Copy2', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#3c78ff ]', ), )), suppressed=False, thickness=0.00021, 
+    thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=45.0, plyName='Ply-2-Copy2', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#3c78ff ]', ), )), suppressed=False, thickness=0.00021, 
+    thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=45.0, plyName='Ply-3-Copy2', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#3c78ff ]', ), )), suppressed=False, thickness=0.00021, 
+    thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=90.0, plyName='Ply-4-Copy2', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#3c78ff ]', ), )), suppressed=False, thickness=0.00021, 
+    thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=90.0, plyName='Ply-4-Copy1-Copy1', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#3c78ff ]', ), )), suppressed=False, thickness=0.00021, 
+    thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=45.0, plyName='Ply-3-Copy1-Copy1', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#3c78ff ]', ), )), suppressed=False, thickness=0.00021, 
+    thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=45.0, plyName='Ply-2-Copy1-Copy1', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#3c78ff ]', ), )), suppressed=False, thickness=0.00021, 
+    thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-1-Copy1-Copy1', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#3c78ff ]', ), )), suppressed=False, thickness=0.00021, 
+    thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-1-Copy3', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#3c78ff ]', ), )), suppressed=False, thickness=0.00021, 
+    thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=45.0, plyName='Ply-2-Copy3', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#3c78ff ]', ), )), suppressed=False, thickness=0.00021, 
+    thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=45.0, plyName='Ply-3-Copy3', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#3c78ff ]', ), )), suppressed=False, thickness=0.00021, 
+    thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=90.0, plyName='Ply-4-Copy3', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#3c78ff ]', ), )), suppressed=False, thickness=0.00021, 
+    thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=90.0, plyName='Ply-4-Copy1-Copy2', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#3c78ff ]', ), )), suppressed=False, thickness=0.00021, 
+    thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=45.0, plyName='Ply-3-Copy1-Copy2', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#3c78ff ]', ), )), suppressed=False, thickness=0.00021, 
+    thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=45.0, plyName='Ply-2-Copy1-Copy2', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#3c78ff ]', ), )), suppressed=False, thickness=0.00021, 
+    thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-1-Copy1-Copy2', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#3c78ff ]', ), )), suppressed=False, thickness=0.00021, 
+    thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-1-Copy4', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#3c78ff ]', ), )), suppressed=False, thickness=0.00021, 
+    thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=45.0, plyName='Ply-2-Copy4', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#3c78ff ]', ), )), suppressed=False, thickness=0.00021, 
+    thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=45.0, plyName='Ply-3-Copy4', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#3c78ff ]', ), )), suppressed=False, thickness=0.00021, 
+    thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=90.0, plyName='Ply-4-Copy4', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#3c78ff ]', ), )), suppressed=False, thickness=0.00021, 
+    thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=90.0, plyName='Ply-4-Copy1-Copy3', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#3c78ff ]', ), )), suppressed=False, thickness=0.00021, 
+    thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=45.0, plyName='Ply-3-Copy1-Copy3', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#3c78ff ]', ), )), suppressed=False, thickness=0.00021, 
+    thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=45.0, plyName='Ply-2-Copy1-Copy3', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#3c78ff ]', ), )), suppressed=False, thickness=0.00021, 
+    thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-1-Copy1-Copy3', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#3c78ff ]', ), )), suppressed=False, thickness=0.00021, 
+    thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-1-Copy5', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#3c78ff ]', ), )), suppressed=False, thickness=0.00021, 
+    thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=45.0, plyName='Ply-2-Copy5', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#3c78ff ]', ), )), suppressed=False, thickness=0.00021, 
+    thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=45.0, plyName='Ply-3-Copy5', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#3c78ff ]', ), )), suppressed=False, thickness=0.00021, 
+    thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=90.0, plyName='Ply-4-Copy5', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#3c78ff ]', ), )), suppressed=False, thickness=0.00021, 
+    thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=90.0, plyName='Ply-4-Copy1-Copy4', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#3c78ff ]', ), )), suppressed=False, thickness=0.00021, 
+    thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=45.0, plyName='Ply-3-Copy1-Copy4', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#3c78ff ]', ), )), suppressed=False, thickness=0.00021, 
+    thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=45.0, plyName='Ply-2-Copy1-Copy4', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#3c78ff ]', ), )), suppressed=False, thickness=0.00021, 
+    thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['spars'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-1-Copy1-Copy4', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#3c78ff ]', ), )), suppressed=False, thickness=0.00021, 
+    thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].orientation.setValues(
+    additionalRotationType=ROTATION_NONE, angle=0.0)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].deletePlies(
+    )
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-1', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#fc38700 #fff1c700 #7ee38fff #7e0 ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=45.0, plyName='Ply-2', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#fc38700 #fff1c700 #7ee38fff #7e0 ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=45.0, plyName='Ply-3', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#fc38700 #fff1c700 #7ee38fff #7e0 ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=90.0, plyName='Ply-4', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#fc38700 #fff1c700 #7ee38fff #7e0 ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=90.0, plyName='Ply-4-Copy1', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#fc38700 #fff1c700 #7ee38fff #7e0 ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=45.0, plyName='Ply-3-Copy1', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#fc38700 #fff1c700 #7ee38fff #7e0 ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=45.0, plyName='Ply-2-Copy1', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#fc38700 #fff1c700 #7ee38fff #7e0 ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-1-Copy1', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#fc38700 #fff1c700 #7ee38fff #7e0 ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-1-Copy2', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#fc38700 #fff1c700 #7ee38fff #7e0 ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=45.0, plyName='Ply-2-Copy2', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#fc38700 #fff1c700 #7ee38fff #7e0 ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=45.0, plyName='Ply-3-Copy2', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#fc38700 #fff1c700 #7ee38fff #7e0 ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=90.0, plyName='Ply-4-Copy2', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#fc38700 #fff1c700 #7ee38fff #7e0 ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=90.0, plyName='Ply-4-Copy1-Copy1', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#fc38700 #fff1c700 #7ee38fff #7e0 ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=45.0, plyName='Ply-3-Copy1-Copy1', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#fc38700 #fff1c700 #7ee38fff #7e0 ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=45.0, plyName='Ply-2-Copy1-Copy1', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#fc38700 #fff1c700 #7ee38fff #7e0 ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-1-Copy1-Copy1', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#fc38700 #fff1c700 #7ee38fff #7e0 ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-1-Copy3', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#fc38700 #fff1c700 #7ee38fff #7e0 ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=45.0, plyName='Ply-2-Copy3', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#fc38700 #fff1c700 #7ee38fff #7e0 ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=45.0, plyName='Ply-3-Copy3', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#fc38700 #fff1c700 #7ee38fff #7e0 ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=90.0, plyName='Ply-4-Copy3', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#fc38700 #fff1c700 #7ee38fff #7e0 ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=90.0, plyName='Ply-4-Copy1-Copy2', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#fc38700 #fff1c700 #7ee38fff #7e0 ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=45.0, plyName='Ply-3-Copy1-Copy2', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#fc38700 #fff1c700 #7ee38fff #7e0 ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=45.0, plyName='Ply-2-Copy1-Copy2', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#fc38700 #fff1c700 #7ee38fff #7e0 ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-1-Copy1-Copy2', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#fc38700 #fff1c700 #7ee38fff #7e0 ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-1-Copy4', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#fc38700 #fff1c700 #7ee38fff #7e0 ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=45.0, plyName='Ply-2-Copy4', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#fc38700 #fff1c700 #7ee38fff #7e0 ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=45.0, plyName='Ply-3-Copy4', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#fc38700 #fff1c700 #7ee38fff #7e0 ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=90.0, plyName='Ply-4-Copy4', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#fc38700 #fff1c700 #7ee38fff #7e0 ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=90.0, plyName='Ply-4-Copy1-Copy3', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#fc38700 #fff1c700 #7ee38fff #7e0 ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=45.0, plyName='Ply-3-Copy1-Copy3', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#fc38700 #fff1c700 #7ee38fff #7e0 ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=45.0, plyName='Ply-2-Copy1-Copy3', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#fc38700 #fff1c700 #7ee38fff #7e0 ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-1-Copy1-Copy3', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#fc38700 #fff1c700 #7ee38fff #7e0 ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-1-Copy5', region=Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#fc38700 #fff1c700 #7ee38fff #7e0 ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=45.0, plyName='Ply-2-Copy5', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#fc38700 #fff1c700 #7ee38fff #7e0 ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=45.0, plyName='Ply-3-Copy5', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#fc38700 #fff1c700 #7ee38fff #7e0 ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=90.0, plyName='Ply-4-Copy5', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#fc38700 #fff1c700 #7ee38fff #7e0 ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=90.0, plyName='Ply-4-Copy1-Copy4', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#fc38700 #fff1c700 #7ee38fff #7e0 ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=45.0, plyName='Ply-3-Copy1-Copy4', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#fc38700 #fff1c700 #7ee38fff #7e0 ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=45.0, plyName='Ply-2-Copy1-Copy4', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#fc38700 #fff1c700 #7ee38fff #7e0 ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].parts['base_plane'].compositeLayups['stifening_shell'].CompositePly(
+    additionalRotationField='', additionalRotationType=ROTATION_NONE, angle=0.0
+    , axis=AXIS_3, material='Woven CFRP 2510', numIntPoints=3, orientationType=
+    SPECIFY_ORIENT, orientationValue=0.0, plyName='Ply-1-Copy1-Copy4', region=
+    Region(
+    faces=mdb.models['Airfoil Project'].parts['base_plane'].faces.getSequenceFromMask(
+    mask=('[#fc38700 #fff1c700 #7ee38fff #7e0 ]', ), )), suppressed=False, 
+    thickness=0.00021, thicknessType=SPECIFY_THICKNESS)
+mdb.models['Airfoil Project'].rootAssembly.regenerate()
+mdb.jobs['Trial'].submit(consistencyChecking=OFF)
+mdb.jobs['Trial']._Message(STARTED, {'phase': BATCHPRE_PHASE, 
+    'clientHost': 'Serawan', 'handle': 0, 'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(ODB_FILE, {'phase': BATCHPRE_PHASE, 
+    'file': 'C:\\Temp\\Trial.odb', 'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(COMPLETED, {'phase': BATCHPRE_PHASE, 
+    'message': 'Analysis phase complete', 'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(STARTED, {'phase': STANDARD_PHASE, 
+    'clientHost': 'Serawan', 'handle': 14828, 'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(STEP, {'phase': STANDARD_PHASE, 'stepId': 1, 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': STANDARD_PHASE, 
+    'message': 'The 3-direction at one or more points in one or more layers in 4560 elements as defined in *ORIENTATION are in the opposite direction to the element normals. Either the 1 or 2 and the 3-direction defined in *ORIENTATION will be reversed. The elements have been identified in element set WarnElem3DirOppElemNormalStep1Inc1.', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': STANDARD_PHASE, 
+    'message': 'The user defined normal of the material orientation of 1680 elements, as defined in *ORIENTATION, is orthogonal to SHELL or MEMBRANE normal direction. Check input data. The elements have been identified in element set WarnElemUserNormMatOrient.', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(ODB_FRAME, {'phase': STANDARD_PHASE, 'step': 0, 
+    'frame': 0, 'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(STATUS, {'totalTime': 0.0, 'attempts': 0, 
+    'timeIncrement': 1.0, 'increment': 0, 'stepTime': 0.0, 'step': 1, 
+    'jobName': 'Trial', 'severe': 0, 'iterations': 0, 'phase': STANDARD_PHASE, 
+    'equilibrium': 0})
+mdb.jobs['Trial']._Message(MEMORY_ESTIMATE, {'phase': STANDARD_PHASE, 
+    'jobName': 'Trial', 'memory': 769.0})
+mdb.jobs['Trial']._Message(ODB_FRAME, {'phase': STANDARD_PHASE, 'step': 0, 
+    'frame': 1, 'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(STATUS, {'totalTime': 1.0, 'attempts': 1, 
+    'timeIncrement': 1.0, 'increment': 1, 'stepTime': 1.0, 'step': 1, 
+    'jobName': 'Trial', 'severe': 0, 'iterations': 1, 'phase': STANDARD_PHASE, 
+    'equilibrium': 1})
+mdb.jobs['Trial']._Message(END_STEP, {'phase': STANDARD_PHASE, 'stepId': 1, 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(COMPLETED, {'phase': STANDARD_PHASE, 
+    'message': 'Analysis phase complete', 'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(JOB_COMPLETED, {'time': 'Tue Apr 21 23:50:39 2026', 
+    'jobName': 'Trial'})
+mdb.models['Airfoil Project'].fieldOutputRequests['F-Output-1'].setValues(
+    sectionPoints=(2, 5, 8, 11, 14, 17, 20, 23, 26, 29, 299, 296, 293, 290, 
+    287, 239, 236, 233, 230))
+mdb.jobs['Trial'].submit(consistencyChecking=OFF)
+mdb.jobs['Trial']._Message(STARTED, {'phase': BATCHPRE_PHASE, 
+    'clientHost': 'Serawan', 'handle': 0, 'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'ELEMENT TYPE S3R HAS NO OUTPUT AT SECTION POINT 287.  SECTION POINT REMOVED', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'ELEMENT TYPE S3R HAS NO OUTPUT AT SECTION POINT 290.  SECTION POINT REMOVED', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'ELEMENT TYPE S4R HAS NO OUTPUT AT SECTION POINT 287.  SECTION POINT REMOVED', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'ELEMENT TYPE S4R HAS NO OUTPUT AT SECTION POINT 290.  SECTION POINT REMOVED', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'ELEMENT TYPE S3R HAS NO OUTPUT AT SECTION POINT 287.  SECTION POINT REMOVED', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'ELEMENT TYPE S3R HAS NO OUTPUT AT SECTION POINT 290.  SECTION POINT REMOVED', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'ELEMENT TYPE S4R HAS NO OUTPUT AT SECTION POINT 287.  SECTION POINT REMOVED', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'ELEMENT TYPE S4R HAS NO OUTPUT AT SECTION POINT 290.  SECTION POINT REMOVED', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'ELEMENT TYPE S3R HAS NO OUTPUT AT SECTION POINT 287.  SECTION POINT REMOVED', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'ELEMENT TYPE S3R HAS NO OUTPUT AT SECTION POINT 290.  SECTION POINT REMOVED', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'ELEMENT TYPE S4R HAS NO OUTPUT AT SECTION POINT 287.  SECTION POINT REMOVED', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'ELEMENT TYPE S4R HAS NO OUTPUT AT SECTION POINT 290.  SECTION POINT REMOVED', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'ELEMENT TYPE S3R HAS NO OUTPUT AT SECTION POINT 293.  SECTION POINT REMOVED', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'ELEMENT TYPE S3R HAS NO OUTPUT AT SECTION POINT 296.  SECTION POINT REMOVED', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'ELEMENT TYPE S3R HAS NO OUTPUT AT SECTION POINT 299.  SECTION POINT REMOVED', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'ELEMENT TYPE S4R HAS NO OUTPUT AT SECTION POINT 293.  SECTION POINT REMOVED', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'ELEMENT TYPE S4R HAS NO OUTPUT AT SECTION POINT 296.  SECTION POINT REMOVED', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'ELEMENT TYPE S4R HAS NO OUTPUT AT SECTION POINT 299.  SECTION POINT REMOVED', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'ELEMENT TYPE S3R HAS NO OUTPUT AT SECTION POINT 293.  SECTION POINT REMOVED', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'ELEMENT TYPE S3R HAS NO OUTPUT AT SECTION POINT 296.  SECTION POINT REMOVED', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'ELEMENT TYPE S3R HAS NO OUTPUT AT SECTION POINT 299.  SECTION POINT REMOVED', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'ELEMENT TYPE S4R HAS NO OUTPUT AT SECTION POINT 293.  SECTION POINT REMOVED', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'ELEMENT TYPE S4R HAS NO OUTPUT AT SECTION POINT 296.  SECTION POINT REMOVED', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'ELEMENT TYPE S4R HAS NO OUTPUT AT SECTION POINT 299.  SECTION POINT REMOVED', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'ELEMENT TYPE S3R HAS NO OUTPUT AT SECTION POINT 293.  SECTION POINT REMOVED', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'ELEMENT TYPE S3R HAS NO OUTPUT AT SECTION POINT 296.  SECTION POINT REMOVED', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'ELEMENT TYPE S3R HAS NO OUTPUT AT SECTION POINT 299.  SECTION POINT REMOVED', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'ELEMENT TYPE S4R HAS NO OUTPUT AT SECTION POINT 293.  SECTION POINT REMOVED', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'ELEMENT TYPE S4R HAS NO OUTPUT AT SECTION POINT 296.  SECTION POINT REMOVED', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'ELEMENT TYPE S4R HAS NO OUTPUT AT SECTION POINT 299.  SECTION POINT REMOVED', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(ODB_FILE, {'phase': BATCHPRE_PHASE, 
+    'file': 'C:\\Temp\\Trial.odb', 'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(COMPLETED, {'phase': BATCHPRE_PHASE, 
+    'message': 'Analysis phase complete', 'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(STARTED, {'phase': STANDARD_PHASE, 
+    'clientHost': 'Serawan', 'handle': 8520, 'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(STEP, {'phase': STANDARD_PHASE, 'stepId': 1, 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': STANDARD_PHASE, 
+    'message': 'The 3-direction at one or more points in one or more layers in 4560 elements as defined in *ORIENTATION are in the opposite direction to the element normals. Either the 1 or 2 and the 3-direction defined in *ORIENTATION will be reversed. The elements have been identified in element set WarnElem3DirOppElemNormalStep1Inc1.', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(WARNING, {'phase': STANDARD_PHASE, 
+    'message': 'The user defined normal of the material orientation of 1680 elements, as defined in *ORIENTATION, is orthogonal to SHELL or MEMBRANE normal direction. Check input data. The elements have been identified in element set WarnElemUserNormMatOrient.', 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(ODB_FRAME, {'phase': STANDARD_PHASE, 'step': 0, 
+    'frame': 0, 'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(STATUS, {'totalTime': 0.0, 'attempts': 0, 
+    'timeIncrement': 1.0, 'increment': 0, 'stepTime': 0.0, 'step': 1, 
+    'jobName': 'Trial', 'severe': 0, 'iterations': 0, 'phase': STANDARD_PHASE, 
+    'equilibrium': 0})
+mdb.jobs['Trial']._Message(MEMORY_ESTIMATE, {'phase': STANDARD_PHASE, 
+    'jobName': 'Trial', 'memory': 769.0})
+mdb.jobs['Trial']._Message(ODB_FRAME, {'phase': STANDARD_PHASE, 'step': 0, 
+    'frame': 1, 'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(STATUS, {'totalTime': 1.0, 'attempts': 1, 
+    'timeIncrement': 1.0, 'increment': 1, 'stepTime': 1.0, 'step': 1, 
+    'jobName': 'Trial', 'severe': 0, 'iterations': 1, 'phase': STANDARD_PHASE, 
+    'equilibrium': 1})
+mdb.jobs['Trial']._Message(END_STEP, {'phase': STANDARD_PHASE, 'stepId': 1, 
+    'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(COMPLETED, {'phase': STANDARD_PHASE, 
+    'message': 'Analysis phase complete', 'jobName': 'Trial'})
+mdb.jobs['Trial']._Message(JOB_COMPLETED, {'time': 'Tue Apr 21 23:57:33 2026', 
+    'jobName': 'Trial'})
+# Save by PC on 2026_04_21-23.58.45; build 6.14-5 2015_08_18-17.37.49 135153
+# Save by PC on 2026_04_21-23.58.47; build 6.14-5 2015_08_18-17.37.49 135153
